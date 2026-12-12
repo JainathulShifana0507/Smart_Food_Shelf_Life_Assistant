@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Food Shelf-Life Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🥬</div>
+            <div>
+                <h2>FreshWise</h2>
+                <p>Food Intelligence</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+            <a href="#" class="nav-link" data-page="add-food">＋ Add Food</a>
+            <a href="#" class="nav-link" data-page="inventory">▤ Food Inventory</a>
+            <a href="#" class="nav-link" data-page="predictions">◉ Predictions</a>
+            <a href="#" class="nav-link" data-page="recommendations">✦ Recommendations</a>
+            <a href="#" class="nav-link" data-page="notifications">♧ Notifications</a>
+            <a href="#" class="nav-link" data-page="analytics">▥ Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="tip-card">
+                <span>🌱</span>
+                <h4>Reduce Food Waste</h4>
+                <p>Smart storage decisions help keep food fresh for longer.</p>
+            </div>
+            <p class="version">Smart Food Assistant · v1.0</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome">FOOD MANAGEMENT SYSTEM</p>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <div class="profile">
+                <span class="notification-icon">♧</span>
+                <div class="avatar">U</div>
+                <div>
+                    <strong>User</strong>
+                    <small>Food Manager</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+
+            <div class="hero">
+                <div>
+                    <span class="hero-label">SMART FOOD MANAGEMENT</span>
+                    <h2>Make Every Food Item Count.</h2>
+                    <p>Monitor freshness, predict shelf life and discover smarter storage methods.</p>
+                    <button class="primary-btn" onclick="showPage('add-food')">
+                        + Add New Food
+                    </button>
+                </div>
+                <div class="hero-illustration">🥑 🥦 🍎</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Here is your food storage summary.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon green">▤</div>
+                    <p>Total Food Items</p>
+                    <h2 id="total-items">0</h2>
+                    <small>Currently tracked</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">◉</div>
+                    <p>Fresh Items</p>
+                    <h2 id="fresh-items">0</h2>
+                    <small>In good condition</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Expiring Soon</p>
+                    <h2 id="expiring-items">0</h2>
+                    <small>Needs attention</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">!</div>
+                    <p>Expired Items</p>
+                    <h2 id="expired-items">0</h2>
+                    <small>Check immediately</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Food Inventory</h3>
+                            <p>Your recently added food items</p>
+                        </div>
+                        <button class="text-btn" onclick="showPage('inventory')">View all →</button>
+                    </div>
+
+                    <div id="recent-food-list" class="empty-state">
+                        <span>🍃</span>
+                        <h3>No food items yet</h3>
+                        <p>Add your first food item to get started.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Food Freshness</h3>
+                            <p>Freshness distribution</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="freshnessChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel bottom-panel">
+                <h3>Quick Storage Tip</h3>
+                <p>🥛 Always refrigerate perishable milk promptly and follow the storage instructions on its packaging.</p>
+            </div>
+
+        </section>
+
+        <!-- ADD FOOD PAGE -->
+        <section class="page" id="add-food">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Add Food Item</h2>
+                    <p>Enter food details to analyse its shelf life and freshness.</p>
+                </div>
+            </div>
+
+            <div class="panel form-panel">
+                <form id="food-form">
+
+                    <h3>Food Information</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="food-name">Food Name *</label>
+                            <input type="text" id="food-name" placeholder="e.g. Milk" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="food-category">Food Category *</label>
+                            <select id="food-category" required>
+                                <option value="">Select category</option>
+                                <option value="Dairy">Dairy</option>
+                                <option value="Fruits">Fruits</option>
+                                <option value="Vegetables">Vegetables</option>
+                                <option value="Meat">Meat</option>
+                                <option value="Bakery">Bakery</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="purchase-date">Purchase Date *</label>
+                            <input type="date" id="purchase-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expiry-date">Expiry / Best Before Date</label>
+                            <input type="date" id="expiry-date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="storage-type">Storage Method *</label>
+                            <select id="storage-type" required>
+                                <option value="">Select storage</option>
+                                <option value="Refrigerator">Refrigerator</option>
+                                <option value="Freezer">Freezer</option>
+                                <option value="Room Temperature">Room Temperature</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="temperature">Storage Temperature (°C) *</label>
+                            <input type="number" id="temperature" step="0.1" placeholder="e.g. 4" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="humidity">Humidity (%)</label>
+                            <input type="number" id="humidity" min="0" max="100" placeholder="e.g. 60">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="packaging">Packaging Type *</label>
+                            <select id="packaging" required>
+                                <option value="">Select packaging</option>
+                                <option value="Open">Open</option>
+                                <option value="Sealed">Sealed</option>
+                                <option value="Airtight">Airtight</option>
+                                <option value="Vacuum Packed">Vacuum Packed</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="secondary-btn">Clear Form</button>
+                        <button type="submit" class="primary-btn">Analyse & Save Food →</button>
+                    </div>
+
+                </form>
+            </div>
+
+            <div id="prediction-result" class="panel result-panel" hidden>
+                <h3>Food Analysis Result</h3>
+                <div id="result-content"></div>
+            </div>
+
+        </section>
+
+        
+<!-- INVENTORY PAGE -->
+<section class="page" id="inventory">
+
+    <div class="section-heading">
+        <div>
+            <h2>Food Inventory</h2>
+            <p>Manage all your stored food items.</p>
+        </div>
+
+        <button class="primary-btn" onclick="showPage('add-food')">
+            + Add Food
+        </button>
+    </div>
+
+    <div class="panel">
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Food</th>
+                        <th>Category</th>
+                        <th>Purchase Date</th>
+                        <th>Storage</th>
+                        <th>Freshness</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="inventory-table">
+
+                    <tr>
+                        <td colspan="6" class="table-empty">
+                            No food items added yet.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- PREDICTIONS PAGE -->
+        <section class="page" id="predictions">
+            <div class="section-heading">
+                <div>
+                    <h2>Freshness Predictions</h2>
+                    <p>View food condition analysis and estimated shelf life.</p>
+                </div>
+            </div>
+            <div class="panel">
+                <div id="prediction-list" class="empty-state">
+                    <span>◉</span>
+                    <h3>No predictions available</h3>
+                    <p>Add food items to view their analysis.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECOMMENDATIONS PAGE -->
+        <section class="page" id="recommendations">
+            <div class="section-heading">
+                <div>
+                    <h2>Storage Recommendations</h2>
+                    <p>Discover suitable storage practices for your food.</p>
+                </div>
+            </div>
+            <div id="recommendation-list" class="recommendation-grid">
+                <div class="panel empty-state">
+                    <span>✦</span>
+                    <h3>No recommendations yet</h3>
+                    <p>Add food items to receive storage suggestions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTIFICATIONS PAGE -->
+        <section class="page" id="notifications">
+            <div class="section-heading">
+                <div>
+                    <h2>Expiry Notifications</h2>
+                    <p>Stay informed about food items that need attention.</p>
+                </div>
+            </div>
+            <div class="panel">
+                <div id="notification-list" class="empty-state">
+                    <span>♧</span>
+                    <h3>No notifications</h3>
+                    <p>Your food alerts will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS PAGE -->
+        <section class="page" id="analytics">
+            <div class="section-heading">
+                <div>
+                    <h2>Food Analytics</h2>
+                    <p>Understand your food storage patterns.</p>
+                </div>
+            </div>
+            <div class="panel">
+                <h3>Food Freshness Overview</h3>
+                <div class="chart-container large-chart">
+                    <canvas id="analyticsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 FreshWise | Smart Food Shelf-Life & Storage Assistant</p>
+            <small>Designed to encourage smarter food storage and reduce waste.</small>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
